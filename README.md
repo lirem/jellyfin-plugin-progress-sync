@@ -21,6 +21,12 @@ Favorites, ratings and audio/subtitle choices are left alone.
 - The [File Transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation)
   plugin, which adds the button to the web client
 
+## SeerrNG music integration (Beta)
+
+Open the **Seerr music** plugin page and select HTTP or HTTPS, enter the SeerrNG web address or IP,
+set the port, and provide an API key with Manage Users and Manage Requests permissions. Enable the
+**SeerrNG music integration (Beta)** switch to activate music search.
+
 ## Installation
 
 1. In Jellyfin, open **Dashboard → Plugins → Manage Repositories** and add these two repositories

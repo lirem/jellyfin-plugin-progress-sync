@@ -1,3 +1,4 @@
+using System;
 using Jellyfin.Plugin.ProgressSync.Services;
 using MediaBrowser.Controller;
 using MediaBrowser.Controller.Plugins;
@@ -14,9 +15,11 @@ public sealed class PluginServiceRegistrator : IPluginServiceRegistrator
     public void RegisterServices(IServiceCollection serviceCollection, IServerApplicationHost applicationHost)
     {
         serviceCollection.AddSingleton<LinkStore>();
+        serviceCollection.AddSingleton<SeerrMusicSettingsStore>();
         serviceCollection.AddSingleton<ProgressCopier>();
         serviceCollection.AddSingleton<WebInjectionStatus>();
         serviceCollection.AddHostedService<LinkSyncService>();
         serviceCollection.AddHostedService<WebInjectionService>();
+        serviceCollection.AddHttpClient<SeerrMusicService>(client => client.Timeout = TimeSpan.FromSeconds(15));
     }
 }

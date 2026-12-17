@@ -46,6 +46,9 @@
         + '</div>';
 
     document.addEventListener('viewshow', onViewShow);
+    queueMicrotask(initializeSeerrMusicSearch);
+
+    let seerrMusicSearchModule = null;
 
     // The script is deferred; handle a details view that is already visible (e.g. hard reload on #/details).
     queueMicrotask(function () {
@@ -57,6 +60,7 @@
 
     function onViewShow(e) {
         const view = e.target;
+        initializeSeerrMusicSearch();
         if (!(view instanceof HTMLElement) || view.id !== 'itemDetailPage') {
             return;
         }
@@ -68,6 +72,23 @@
     function idFromHash() {
         const query = window.location.hash.split('?')[1] || '';
         return new URLSearchParams(query).get('id');
+    }
+
+    function initializeSeerrMusicSearch() {
+        const apiClient = window.ApiClient;
+        if (!apiClient || typeof apiClient.getUrl !== 'function') {
+            return;
+        }
+
+        if (!seerrMusicSearchModule) {
+            seerrMusicSearchModule = import(apiClient.getUrl('ProgressSync/SeerrMusicSearchScript'));
+        }
+        seerrMusicSearchModule
+            .then(module => module.default())
+            .catch(error => {
+                seerrMusicSearchModule = null;
+                console.warn(LOG, 'could not load SeerrNG music search', error);
+            });
     }
 
     function fromHtml(html) {

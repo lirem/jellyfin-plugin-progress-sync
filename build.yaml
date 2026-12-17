@@ -1,6 +1,6 @@
 name: "Progress Sync"
 guid: "c16569f5-02ed-4d6a-bbdb-649455e512d5"
-version: "1.0.0.0"
+version: "1.1.1.0"
 targetAbi: "12.1.0.0"
 framework: "net10.0"
 owner: "lirem"
@@ -15,4 +15,4 @@ imageUrl: "https://raw.githubusercontent.com/lirem/jellyfin-plugin-progress-sync
 artifacts:
   - "Jellyfin.Plugin.ProgressSync.dll"
 changelog: |-
-  Added collection sync: copy or keep in sync every movie and episode in a collection.
+  Added the SeerrNG beta music integration with separate host/IP and port settings, enable/disable control, and improved connection diagnostics.

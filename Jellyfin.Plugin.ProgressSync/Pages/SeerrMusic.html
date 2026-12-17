@@ -1,0 +1,146 @@
+<div data-role="page" class="page type-interior pluginConfigurationPage withTabs"
+     data-controller="__plugin/SeerrMusic.js">
+    <style>
+        #progressSyncSeerrMusic {
+            --ps-accent: #00a4dc;
+            --ps-card: rgba(255, 255, 255, .055);
+            --ps-border: rgba(255, 255, 255, .1);
+        }
+
+        #progressSyncSeerrMusic .ps-hero,
+        #progressSyncSeerrMusic .ps-panel,
+        #progressSyncSeerrMusic .ps-info-card {
+            border: 1px solid var(--ps-border);
+            border-radius: 12px;
+            background: var(--ps-card);
+        }
+
+        #progressSyncSeerrMusic .ps-hero {
+            padding: 1.5em;
+            margin-bottom: 1.25em;
+            border-color: rgba(0, 164, 220, .24);
+            background: linear-gradient(120deg, rgba(0, 164, 220, .18), var(--ps-card) 60%);
+        }
+
+        #progressSyncSeerrMusic .ps-hero h1 {
+            margin: 0 0 .4em;
+            font-size: 1.8em;
+        }
+
+        #progressSyncSeerrMusic .ps-panel {
+            padding: 1.25em;
+            margin-bottom: 1.25em;
+        }
+
+        #progressSyncSeerrMusic .ps-info-card {
+            padding: 1em 1.1em;
+            margin-bottom: 1.25em;
+        }
+
+        #progressSyncSeerrMusic .ps-info-card strong {
+            display: block;
+            margin-bottom: .35em;
+        }
+
+        #progressSyncSeerrMusic .ps-credentials {
+            display: grid;
+            grid-template-columns: minmax(130px, .55fr) minmax(220px, 1.7fr) minmax(100px, .55fr) minmax(240px, 1.7fr);
+            gap: 1em;
+            margin-top: 1em;
+        }
+
+        @media (max-width: 900px) {
+            #progressSyncSeerrMusic .ps-credentials {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 540px) {
+            #progressSyncSeerrMusic .ps-credentials {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        #progressSyncSeerrMusic .ps-credential-field {
+            display: grid;
+            gap: .45em;
+        }
+
+        #progressSyncSeerrMusic .ps-credential-field input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #progressSyncSeerrMusic .ps-status {
+            min-height: 1.5em;
+            margin: .9em 0;
+        }
+
+        #progressSyncSeerrMusic .ps-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .7em;
+            align-items: center;
+            margin-top: 1em;
+        }
+    </style>
+    <div id="progressSyncSeerrMusic" data-role="content">
+        <div class="content-primary">
+            <header class="ps-hero">
+                <h1>SeerrNG music requests <span class="fieldDescription">[Beta]</span></h1>
+                <p class="fieldDescription">Search SeerrNG music catalogs from Jellyfin Web and request albums through its configured Lidarr service.</p>
+            </header>
+
+            <div class="ps-info-card">
+                <strong>Before connecting</strong>
+                <span class="fieldDescription">Configure a default Lidarr music service in SeerrNG. Use a SeerrNG API key with Manage Users and Manage Requests permissions. Each Jellyfin user must have a linked SeerrNG account with permission to request music. Regular Seerr does not provide the music/Lidarr API used here.</span>
+                <span class="fieldDescription">Album results request albums. Track results offer the track's album because Lidarr acquires music at album level. Artist results show albums that can be requested individually.</span>
+            </div>
+
+            <form id="psSeerrMusicForm">
+                <section class="ps-panel">
+                    <h2 class="sectionTitle">SeerrNG connection</h2>
+                    <div id="psSeerrMusicCredentialStatus" class="fieldDescription ps-status" role="status" aria-live="polite"></div>
+                    <div class="ps-credentials">
+                        <label class="ps-credential-field">
+                            <span class="fieldDescription">Protocol</span>
+                            <select id="psSeerrMusicScheme" class="emby-select">
+                                <option value="http">HTTP</option>
+                                <option value="https">HTTPS</option>
+                            </select>
+                        </label>
+                        <label class="ps-credential-field">
+                            <span class="fieldDescription">SeerrNG web address / IP</span>
+                            <input id="psSeerrMusicHost" class="emby-input" type="text" autocomplete="off" maxlength="2048" placeholder="192.168.1.50 or seerrng.example">
+                        </label>
+                        <label class="ps-credential-field">
+                            <span class="fieldDescription">Port</span>
+                            <input id="psSeerrMusicPort" class="emby-input" type="number" inputmode="numeric" min="1" max="65535" placeholder="8989">
+                        </label>
+                        <label class="ps-credential-field">
+                            <span class="fieldDescription">SeerrNG API key</span>
+                            <input id="psSeerrMusicApiKey" class="emby-input" type="password" autocomplete="new-password" maxlength="512" placeholder="Leave blank to keep the saved key">
+                        </label>
+                    </div>
+                    <div class="checkboxContainer">
+                        <label>
+                            <input id="psSeerrMusicEnabled" type="checkbox" is="emby-checkbox">
+                            <span>Enable SeerrNG music integration (Beta)</span>
+                        </label>
+                    </div>
+                    <div class="checkboxContainer">
+                        <label>
+                            <input id="psSeerrMusicClearCredentials" type="checkbox" is="emby-checkbox">
+                            <span>Clear the saved URL and API key</span>
+                        </label>
+                    </div>
+                    <div class="ps-actions">
+                        <button id="psSaveSeerrMusic" type="submit" class="emby-button button-submit"><span>Save connection</span></button>
+                        <button id="psTestSeerrMusic" type="button" class="emby-button raised" disabled><span>Test connection</span></button>
+                    </div>
+                    <div id="psSeerrMusicSaveStatus" class="fieldDescription ps-status" role="status" aria-live="polite"></div>
+                </section>
+            </form>
+        </div>
+    </div>
+</div>
