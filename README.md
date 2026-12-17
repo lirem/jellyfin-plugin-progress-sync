@@ -2,9 +2,9 @@
 
 Copy or sync watch progress between users on the same Jellyfin server.
 
-[![Release](https://img.shields.io/github/v/release/lirem/jellyfin-plugin-progress-sync)](https://github.com/lirem/jellyfin-plugin-progress-sync/releases)
+[![Release](https://img.shields.io/github/v/release/liamfo993/jellyfin-plugin-progress-sync)](https://github.com/liamfo993/jellyfin-plugin-progress-sync/releases)
 [![Jellyfin](https://img.shields.io/badge/Jellyfin-12.1%2B-AA5CC3)](https://jellyfin.org)
-[![License](https://img.shields.io/github/license/lirem/jellyfin-plugin-progress-sync)](LICENSE)
+[![License](https://img.shields.io/github/license/liamfo993/jellyfin-plugin-progress-sync)](LICENSE)
 
 ![The Sync progress dialog on a series page](docs/images/dialog.png)
 
@@ -21,6 +21,12 @@ Favorites, ratings and audio/subtitle choices are left alone.
 - The [File Transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation)
   plugin, which adds the button to the web client
 
+## SeerrNG music integration (Beta)
+
+Open the **Seerr music** plugin page and select HTTP or HTTPS, enter the SeerrNG web address or IP,
+set the port, and provide an API key with Manage Users and Manage Requests permissions. Enable the
+**SeerrNG music integration (Beta)** switch to activate music search.
+
 ## Installation
 
 1. In Jellyfin, open **Dashboard → Plugins → Manage Repositories** and add these two repositories
@@ -35,7 +41,7 @@ Favorites, ratings and audio/subtitle choices are left alone.
    **Progress Sync**
 
    ```
-   https://raw.githubusercontent.com/lirem/jellyfin-plugin-progress-sync/main/manifest.json
+   https://raw.githubusercontent.com/liamfo993/jellyfin-plugin-progress-sync/main/manifest.json
    ```
 
 2. Install **File Transformation** and **Progress Sync** from the catalog.
@@ -98,7 +104,7 @@ server log.
   is inactive, install or enable File Transformation and restart Jellyfin. Then reload the browser
   once with Ctrl+Shift+R (Cmd+Shift+R on macOS).
 - **An action fails:** look for `Progress Sync` lines in the Jellyfin log and
-  [open an issue](https://github.com/lirem/jellyfin-plugin-progress-sync/issues).
+  [open an issue](https://github.com/liamfo993/jellyfin-plugin-progress-sync/issues).
 
 ## Building
 

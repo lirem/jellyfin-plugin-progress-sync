@@ -30,6 +30,7 @@ public sealed class ProgressSyncController : ControllerBase
     // Jellyfin.Api.Constants.InternalClaimTypes.UserId; that assembly is not available to plugins.
     private const string UserIdClaimType = "Jellyfin-UserId";
     private const string ClientScriptResource = "Jellyfin.Plugin.ProgressSync.Web.progressSync.js";
+    private const string SeerrMusicSearchScriptResource = "Jellyfin.Plugin.ProgressSync.Web.seerrMusicSearch.js";
 
     private readonly ILibraryManager _libraryManager;
     private readonly IUserManager _userManager;
@@ -266,6 +267,28 @@ public sealed class ProgressSyncController : ControllerBase
     public ActionResult GetClientScript([FromQuery] string? v)
     {
         var stream = typeof(ProgressSyncController).Assembly.GetManifestResourceStream(ClientScriptResource);
+        if (stream is null)
+        {
+            return NotFound();
+        }
+
+        Response.Headers.CacheControl = string.Equals(v, IndexTransformer.ScriptVersion, StringComparison.Ordinal)
+            ? "public, max-age=31536000, immutable"
+            : "no-cache";
+        return File(stream, "application/javascript; charset=utf-8");
+    }
+
+    /// <summary>
+    /// Serves the SeerrNG music search module.
+    /// </summary>
+    /// <param name="v">Script version from the import URL.</param>
+    /// <returns>The module script.</returns>
+    [HttpGet("SeerrMusicSearchScript")]
+    [AllowAnonymous]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public ActionResult GetSeerrMusicSearchScript([FromQuery] string? v)
+    {
+        var stream = typeof(ProgressSyncController).Assembly.GetManifestResourceStream(SeerrMusicSearchScriptResource);
         if (stream is null)
         {
             return NotFound();

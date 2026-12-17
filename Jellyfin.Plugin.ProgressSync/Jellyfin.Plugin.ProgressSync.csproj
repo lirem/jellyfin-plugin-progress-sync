@@ -30,6 +30,12 @@
     <EmbeddedResource Include="Configuration\configPage.html" />
     <None Remove="Web\progressSync.js" />
     <EmbeddedResource Include="Web\progressSync.js" />
+    <None Remove="Pages\SeerrMusic.html" />
+    <EmbeddedResource Include="Pages\SeerrMusic.html" />
+    <None Remove="Pages\SeerrMusic.js" />
+    <EmbeddedResource Include="Pages\SeerrMusic.js" />
+    <None Remove="Web\seerrMusicSearch.js" />
+    <EmbeddedResource Include="Web\seerrMusicSearch.js" />
   </ItemGroup>
 
   <ItemGroup>
